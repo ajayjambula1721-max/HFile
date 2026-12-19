@@ -535,7 +535,7 @@ function PDFToWord({ onBack }) {
       formData.append("file", file);
 
       const response = await fetch(
-        "http://127.0.0.1:5000/api/pdf-to-word",
+        "https://hfile.onrender.com/api/pdf-to-word",
         {
           method: "POST",
           body: formData,
@@ -707,7 +707,7 @@ function WordToPDF({ onBack }) {
       formData.append("file", file);
 
       const response = await fetch(
-        "http://127.0.0.1:5000/api/word-to-pdf",
+        "https://hfile.onrender.com/api/word-to-pdf",
         {
           method: "POST",
           body: formData,
