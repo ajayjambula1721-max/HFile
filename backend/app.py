@@ -5,6 +5,7 @@ from pdf2docx import Converter
 import os
 import uuid
 import subprocess
+import shutil
 
 app = Flask(__name__)
 CORS(app)
@@ -12,7 +13,7 @@ CORS(app)
 UPLOAD_FOLDER = "uploads"
 OUTPUT_FOLDER = "converted"
 
-LIBREOFFICE_PATH = r"C:\Program Files\LibreOffice\program\soffice.exe"
+LIBREOFFICE_PATH = shutil.which("soffice")
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
@@ -96,8 +97,8 @@ def word_to_pdf():
 
         file.save(docx_path)
 
-        if not os.path.exists(LIBREOFFICE_PATH):
-            raise Exception("LibreOffice not found")
+      if not LIBREOFFICE_PATH:
+    raise Exception("LibreOffice not found on server")
 
         result = subprocess.run(
             [
