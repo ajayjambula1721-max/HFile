@@ -97,8 +97,8 @@ def word_to_pdf():
 
         file.save(docx_path)
 
-      if not LIBREOFFICE_PATH:
-    raise Exception("LibreOffice not found on server")
+        if not LIBREOFFICE_PATH:
+            raise Exception("LibreOffice not found on server")
 
         result = subprocess.run(
             [
